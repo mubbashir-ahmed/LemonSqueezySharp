@@ -130,6 +130,7 @@ public sealed class CheckoutOptions
     public bool? Discount { get; set; }
 
     /// <summary>Whether to render the checkout in dark mode (<c>dark</c>).</summary>
+    [Obsolete("Deprecated by the Lemon Squeezy API in favor of granular color properties on CheckoutOptions.")]
     [JsonPropertyName("dark")]
     public bool? Dark { get; set; }
 
@@ -137,9 +138,55 @@ public sealed class CheckoutOptions
     [JsonPropertyName("subscription_preview")]
     public bool? SubscriptionPreview { get; set; }
 
-    /// <summary>Hex colour for the checkout button (e.g. <c>"#7047EB"</c>).</summary>
+    /// <summary>
+    /// When <c>true</c>, bypasses any free trial configured on the subscription variant (<c>skip_trial</c>).
+    /// </summary>
+    [JsonPropertyName("skip_trial")]
+    public bool? SkipTrial { get; set; }
+
+    /// <summary>Hex colour for the checkout page background (<c>background_color</c>, e.g. <c>"#FFFFFF"</c>).</summary>
+    [JsonPropertyName("background_color")]
+    public string? BackgroundColor { get; set; }
+
+    /// <summary>Hex colour for headings on the checkout (<c>headings_color</c>).</summary>
+    [JsonPropertyName("headings_color")]
+    public string? HeadingsColor { get; set; }
+
+    /// <summary>Hex colour for primary text on the checkout (<c>primary_text_color</c>).</summary>
+    [JsonPropertyName("primary_text_color")]
+    public string? PrimaryTextColor { get; set; }
+
+    /// <summary>Hex colour for secondary text on the checkout (<c>secondary_text_color</c>).</summary>
+    [JsonPropertyName("secondary_text_color")]
+    public string? SecondaryTextColor { get; set; }
+
+    /// <summary>Hex colour for links on the checkout (<c>links_color</c>).</summary>
+    [JsonPropertyName("links_color")]
+    public string? LinksColor { get; set; }
+
+    /// <summary>Hex colour for borders on the checkout (<c>borders_color</c>).</summary>
+    [JsonPropertyName("borders_color")]
+    public string? BordersColor { get; set; }
+
+    /// <summary>Hex colour for checkboxes on the checkout (<c>checkbox_color</c>).</summary>
+    [JsonPropertyName("checkbox_color")]
+    public string? CheckboxColor { get; set; }
+
+    /// <summary>Hex colour for active states on the checkout (<c>active_state_color</c>).</summary>
+    [JsonPropertyName("active_state_color")]
+    public string? ActiveStateColor { get; set; }
+
+    /// <summary>Hex colour for the checkout button (<c>button_color</c>, e.g. <c>"#7047EB"</c>).</summary>
     [JsonPropertyName("button_color")]
     public string? ButtonColor { get; set; }
+
+    /// <summary>Hex colour for the text on the checkout button (<c>button_text_color</c>).</summary>
+    [JsonPropertyName("button_text_color")]
+    public string? ButtonTextColor { get; set; }
+
+    /// <summary>Hex colour for the terms and privacy text on the checkout (<c>terms_privacy_color</c>).</summary>
+    [JsonPropertyName("terms_privacy_color")]
+    public string? TermsPrivacyColor { get; set; }
 }
 
 /// <summary>

@@ -86,7 +86,9 @@ public class CheckoutsClientTests
             CheckoutOptions = new CheckoutOptions
             {
                 Embed = true,
+#pragma warning disable CS0618
                 Dark = true,
+#pragma warning restore CS0618
                 ButtonColor = "#7047EB",
             },
             CheckoutData = new CheckoutData
@@ -167,5 +169,107 @@ public class CheckoutsClientTests
         var q = handler.Requests[0].RequestUri!.Query;
         q.Should().Contain("filter%5Bstore_id%5D=1");
         q.Should().Contain("filter%5Bvariant_id%5D=10");
+    }
+
+    [Fact]
+    public async Task CreateAsync_and_GetAsync_round_trip_checkout_color_overrides_and_skip_trial()
+    {
+        const string styledPayload = """
+            {
+              "data": {
+                "id": "ckt_styled",
+                "type": "checkouts",
+                "attributes": {
+                  "store_id": 1,
+                  "variant_id": 10,
+                  "checkout_options": {
+                    "embed": true,
+                    "media": false,
+                    "logo": true,
+                    "desc": false,
+                    "discount": true,
+                    "subscription_preview": true,
+                    "skip_trial": true,
+                    "background_color": "#111213",
+                    "headings_color": "#F4F5F6",
+                    "primary_text_color": "#E1E2E3",
+                    "secondary_text_color": "#A1A2A3",
+                    "links_color": "#7047EB",
+                    "borders_color": "#2A2B2C",
+                    "checkbox_color": "#7047EB",
+                    "active_state_color": "#8C68F0",
+                    "button_color": "#7047EB",
+                    "button_text_color": "#FFFFFF",
+                    "terms_privacy_color": "#88898A"
+                  },
+                  "url": "https://acme.lemonsqueezy.com/checkout/buy/styled"
+                }
+              }
+            }
+            """;
+
+        var (client, handler) = CreateSut();
+        handler.EnqueueJson(HttpStatusCode.Created, styledPayload);
+
+        var created = await client.CreateAsync(new CreateCheckoutRequest
+        {
+            StoreId = "1",
+            VariantId = "10",
+            CheckoutOptions = new CheckoutOptions
+            {
+                Embed = true,
+                Media = false,
+                Logo = true,
+                Desc = false,
+                Discount = true,
+                SubscriptionPreview = true,
+                SkipTrial = true,
+                BackgroundColor = "#111213",
+                HeadingsColor = "#F4F5F6",
+                PrimaryTextColor = "#E1E2E3",
+                SecondaryTextColor = "#A1A2A3",
+                LinksColor = "#7047EB",
+                BordersColor = "#2A2B2C",
+                CheckboxColor = "#7047EB",
+                ActiveStateColor = "#8C68F0",
+                ButtonColor = "#7047EB",
+                ButtonTextColor = "#FFFFFF",
+                TermsPrivacyColor = "#88898A",
+            },
+        });
+
+        var sentOptions = JsonDocument.Parse(handler.RequestBodies[0]!)
+            .RootElement
+            .GetProperty("data")
+            .GetProperty("attributes")
+            .GetProperty("checkout_options");
+
+        sentOptions.GetProperty("skip_trial").GetBoolean().Should().BeTrue();
+        sentOptions.GetProperty("background_color").GetString().Should().Be("#111213");
+        sentOptions.GetProperty("headings_color").GetString().Should().Be("#F4F5F6");
+        sentOptions.GetProperty("primary_text_color").GetString().Should().Be("#E1E2E3");
+        sentOptions.GetProperty("secondary_text_color").GetString().Should().Be("#A1A2A3");
+        sentOptions.GetProperty("links_color").GetString().Should().Be("#7047EB");
+        sentOptions.GetProperty("borders_color").GetString().Should().Be("#2A2B2C");
+        sentOptions.GetProperty("checkbox_color").GetString().Should().Be("#7047EB");
+        sentOptions.GetProperty("active_state_color").GetString().Should().Be("#8C68F0");
+        sentOptions.GetProperty("button_color").GetString().Should().Be("#7047EB");
+        sentOptions.GetProperty("button_text_color").GetString().Should().Be("#FFFFFF");
+        sentOptions.GetProperty("terms_privacy_color").GetString().Should().Be("#88898A");
+        sentOptions.TryGetProperty("dark", out _).Should().BeFalse("unset obsolete dark option must not serialise");
+
+        var opts = created.Data!.Attributes!.CheckoutOptions!;
+        opts.SkipTrial.Should().BeTrue();
+        opts.BackgroundColor.Should().Be("#111213");
+        opts.HeadingsColor.Should().Be("#F4F5F6");
+        opts.PrimaryTextColor.Should().Be("#E1E2E3");
+        opts.SecondaryTextColor.Should().Be("#A1A2A3");
+        opts.LinksColor.Should().Be("#7047EB");
+        opts.BordersColor.Should().Be("#2A2B2C");
+        opts.CheckboxColor.Should().Be("#7047EB");
+        opts.ActiveStateColor.Should().Be("#8C68F0");
+        opts.ButtonColor.Should().Be("#7047EB");
+        opts.ButtonTextColor.Should().Be("#FFFFFF");
+        opts.TermsPrivacyColor.Should().Be("#88898A");
     }
 }
