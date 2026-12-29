@@ -33,6 +33,7 @@ Thanks for helping improve this unofficial .NET SDK for the LemonSqueezy API.
 - Follow the existing code style (`.editorconfig` is enforced during build).
 - Avoid breaking public API changes. If one is needed, explain why in the PR.
 - Update the README or docs if you change behavior.
+- Add an entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for user-facing fixes, new features, or breaking changes.
 
 ---
 
@@ -59,4 +60,4 @@ instead.
 
 1. CI must pass on your PR.
 2. A maintainer will review and may request changes.
-3. PRs are merged by the maintainer. Releases are published by the maintainer only.
+3. PRs are merged by the maintainer. Releases are published by the maintainer only (moving `[Unreleased]` notes in [CHANGELOG.md](CHANGELOG.md) under the new version heading before tagging).
